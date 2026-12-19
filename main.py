@@ -1,10 +1,10 @@
 import os
 import serial
-import serial.tools.list_ports
 import threading
 import tkinter as tk
 from tkinter import filedialog, messagebox
 import csv
+import serial.tools.list_ports
 from datetime import datetime
 import sys
 import subprocess
@@ -23,53 +23,57 @@ class SerialApp:
         self.csv_writer = None
         self.create_widgets()#各UIを呼び出し
         self.root.protocol("WM_DELETE_WINDOW", self.on_closing)
-        
+
     def create_widgets(self):#各種UIのパラメータ設定節
-        self.frame1 = tk.Frame(self.root, width=300, height=100)
+        btn_font = ("sans-serif", 20, "bold")
+        label_font = ("sans-serif", 12)
+        entry_font = ("sans-serif", 16)
+
+        self.frame1 = tk.Frame(self.root, width=500, height=100)
         self.frame1.pack_propagate(False)
         self.frame1.pack(pady=40)
-        self.combobox_ports = tk.StringVar()
         ports = self.getPorts() or ["ポートなし"]
+        self.combobox_ports = tk.StringVar(value=ports[0])
         self.combobox_ports_menu = tk.OptionMenu(self.frame1, self.combobox_ports, *ports)
         self.combobox_ports_menu.pack(expand=True, fill="both")
-        self.combobox_ports_menu.config(font=("sans-serif", 16))
-        self.combobox_ports_menu["menu"].config(font=("sans-serif", 16))  # 開いたリストの文字も大きくする
+        self.combobox_ports_menu.config(font=entry_font)  # 選択中の文字を大きくする
+        self.combobox_ports_menu["menu"].config(font=entry_font)  # 開いたリストの文字も大きくする
         self.combobox_ports_menu.pack(fill="both", expand=True)
 
         self.frame2 = tk.Frame(self.root, width=500, height=100)
         self.frame2.pack_propagate(False)
-        self.frame2.pack(pady=20)
-        self.button_connect = tk.Button(self.frame2, text="Connect", command=self.connect_serial)
+        self.frame2.pack(pady=(10,5))
+        self.button_connect = tk.Button(self.frame2, text="Connect", command=self.connect_serial, font=btn_font)
         self.button_connect.pack(fill="both", expand=True)
 
         self.frame3 = tk.Frame(self.root, width=200, height=15)
         self.frame3.pack_propagate(False)
         self.frame3.pack(pady=0)
-        self.label_status = tk.Label(self.frame3, text="Disconnected")
+        self.label_status = tk.Label(self.frame3, text="Disconnected", font=label_font)
         self.label_status.pack(fill="both", expand=True)
 
         self.frame4 = tk.Frame(self.root, width=500, height=60)
         self.frame4.pack_propagate(False)
-        self.frame4.pack(pady=20)
+        self.frame4.pack(pady=(50,0))
         self.textbox_path = tk.Entry(self.frame4, width=40)
         self.textbox_path.pack(fill="both", expand=True)
 
         self.frame7 = tk.Frame(self.root, width=500, height=100)
         self.frame7.pack_propagate(False)
         self.frame7.pack(pady=20)
-        self.button_browse = tk.Button(self.frame7, text="Browse", command=self.browse_folder)
+        self.button_browse = tk.Button(self.frame7, text="Browse", command=self.browse_folder, font=btn_font)
         self.button_browse.pack(fill="both", expand=True)
 
         self.frame5 = tk.Frame(self.root, width=500, height=100)
         self.frame5.pack_propagate(False)
-        self.frame5.pack(pady=20)
-        self.button_record = tk.Button(self.frame5, text="Record", command=self.toggle_recording)
+        self.frame5.pack(pady=(10,5))
+        self.button_record = tk.Button(self.frame5, text="Record", command=self.toggle_recording, font=btn_font)
         self.button_record.pack(fill="both", expand=True)
 
-        self.frame6 = tk.Frame(self.root, width=300, height=100)
+        self.frame6 = tk.Frame(self.root, width=300, height=20)
         self.frame6.pack_propagate(False)
-        self.frame6.pack(pady=20)
-        self.label_record_status = tk.Label(self.frame6, text="Not Recording")
+        self.frame6.pack(pady=0)
+        self.label_record_status = tk.Label(self.frame6, text="Not Recording", font=label_font)
         self.label_record_status.pack(fill="both", expand=True)
     def getPorts(self):#選択肢を取得する処理節
         ports = serial.tools.list_ports.comports()
@@ -153,4 +157,4 @@ if __name__ == "__main__":
     app = SerialApp(root)
     root.mainloop()
 
-    
+
