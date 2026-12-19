@@ -1,6 +1,5 @@
 import os
 import serial
-import serial.tools.list_ports
 import threading
 import tkinter as tk
 from tkinter import filedialog, messagebox
@@ -23,7 +22,7 @@ class SerialApp:
         self.csv_writer = None
         self.create_widgets()#各UIを呼び出し
         self.root.protocol("WM_DELETE_WINDOW", self.on_closing)
-        
+
     def create_widgets(self):#各種UIのパラメータ設定節
         self.frame1 = tk.Frame(self.root, width=300, height=100)
         self.frame1.pack_propagate(False)
@@ -72,7 +71,7 @@ class SerialApp:
         self.label_record_status = tk.Label(self.frame6, text="Not Recording")
         self.label_record_status.pack(fill="both", expand=True)
     def getPorts(self):#選択肢を取得する処理節
-        ports = serial.tools.list_ports.comports()
+        ports = []
         #　comポートが検出できない場合ここを変えてみる
         return [port.device for port in ports] if ports else ["検出不可"]
     def connect_serial(self):#選択後つなぐ用の処理節
@@ -153,4 +152,4 @@ if __name__ == "__main__":
     app = SerialApp(root)
     root.mainloop()
 
-    
+
