@@ -28,7 +28,7 @@ class SerialApp:
         label_font = ("sans-serif", 12)
         entry_font = ("sans-serif", 16)
 
-        self.frame1 = tk.Frame(self.root, width=300, height=60)
+        self.frame1 = tk.Frame(self.root, width=500, height=100)
         self.frame1.pack_propagate(False)
         self.frame1.pack(pady=40)
         ports = self.getPorts() or ["ポートなし"]
