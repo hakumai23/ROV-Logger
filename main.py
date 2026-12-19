@@ -25,26 +25,52 @@ class SerialApp:
         self.root.protocol("WM_DELETE_WINDOW", self.on_closing)
         
     def create_widgets(self):#各種UIのパラメータ設定節
+        self.frame1 = tk.Frame(self.root, width=300, height=100)
+        self.frame1.pack_propagate(False)
+        self.frame1.pack(pady=40)
         self.combobox_ports = tk.StringVar()
-        self.combobox_ports_menu = tk.OptionMenu(self.root, self.combobox_ports, *self.getPorts())
-        self.combobox_ports_menu.pack()
-        
-        self.button_connect = tk.Button(self.root, text="Connect", command=self.connect_serial)
-        self.button_connect.pack()
+        ports = self.getPorts() or ["ポートなし"]
+        self.combobox_ports_menu = tk.OptionMenu(self.frame1, self.combobox_ports, *ports)
+        self.combobox_ports_menu.pack(expand=True, fill="both")
+        self.combobox_ports_menu.config(font=("sans-serif", 16))
+        self.combobox_ports_menu["menu"].config(font=("sans-serif", 16))  # 開いたリストの文字も大きくする
+        self.combobox_ports_menu.pack(fill="both", expand=True)
 
-        self.label_status = tk.Label(self.root, text="Disconnected")
-        self.label_status.pack()
+        self.frame2 = tk.Frame(self.root, width=500, height=100)
+        self.frame2.pack_propagate(False)
+        self.frame2.pack(pady=20)
+        self.button_connect = tk.Button(self.frame2, text="Connect", command=self.connect_serial)
+        self.button_connect.pack(fill="both", expand=True)
 
-        self.textbox_path = tk.Entry(self.root, width=40)
-        self.textbox_path.pack()
-        self.button_browse = tk.Button(self.root, text="Browse", command=self.browse_folder)
-        self.button_browse.pack()
+        self.frame3 = tk.Frame(self.root, width=200, height=15)
+        self.frame3.pack_propagate(False)
+        self.frame3.pack(pady=0)
+        self.label_status = tk.Label(self.frame3, text="Disconnected")
+        self.label_status.pack(fill="both", expand=True)
 
-        self.button_record = tk.Button(self.root, text="Record", command=self.toggle_recording)
-        self.button_record.pack()
+        self.frame4 = tk.Frame(self.root, width=500, height=60)
+        self.frame4.pack_propagate(False)
+        self.frame4.pack(pady=20)
+        self.textbox_path = tk.Entry(self.frame4, width=40)
+        self.textbox_path.pack(fill="both", expand=True)
 
-        self.label_record_status = tk.Label(self.root, text="Not Recording")
-        self.label_record_status.pack()
+        self.frame7 = tk.Frame(self.root, width=500, height=100)
+        self.frame7.pack_propagate(False)
+        self.frame7.pack(pady=20)
+        self.button_browse = tk.Button(self.frame7, text="Browse", command=self.browse_folder)
+        self.button_browse.pack(fill="both", expand=True)
+
+        self.frame5 = tk.Frame(self.root, width=500, height=100)
+        self.frame5.pack_propagate(False)
+        self.frame5.pack(pady=20)
+        self.button_record = tk.Button(self.frame5, text="Record", command=self.toggle_recording)
+        self.button_record.pack(fill="both", expand=True)
+
+        self.frame6 = tk.Frame(self.root, width=300, height=100)
+        self.frame6.pack_propagate(False)
+        self.frame6.pack(pady=20)
+        self.label_record_status = tk.Label(self.frame6, text="Not Recording")
+        self.label_record_status.pack(fill="both", expand=True)
     def getPorts(self):#選択肢を取得する処理節
         ports = serial.tools.list_ports.comports()
         #　comポートが検出できない場合ここを変えてみる
@@ -123,6 +149,7 @@ class SerialApp:
 
 if __name__ == "__main__":
     root = tk.Tk()
+    root.state("zoomed")
     app = SerialApp(root)
     root.mainloop()
 
