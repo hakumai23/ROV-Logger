@@ -27,7 +27,7 @@ class SerialApp:
         self.frame1 = tk.Frame(self.root, width=300, height=100)
         self.frame1.pack_propagate(False)
         self.frame1.pack(pady=40)
-        self.combobox_ports = tk.StringVar()
+        self.combobox_ports = tk.StringVar(value=ports[0])
         ports = self.getPorts() or ["ポートなし"]
         self.combobox_ports_menu = tk.OptionMenu(self.frame1, self.combobox_ports, *ports)
         self.combobox_ports_menu.pack(expand=True, fill="both")
