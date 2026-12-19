@@ -24,7 +24,7 @@ class SerialApp:
         self.root.protocol("WM_DELETE_WINDOW", self.on_closing)
 
     def create_widgets(self):#各種UIのパラメータ設定節
-        self.frame1 = tk.Frame(self.root, width=300, height=100)
+        self.frame1 = tk.Frame(self.root, width=300, height=60)
         self.frame1.pack_propagate(False)
         self.frame1.pack(pady=40)
         ports = self.getPorts() or ["ポートなし"]
@@ -49,7 +49,7 @@ class SerialApp:
 
         self.frame4 = tk.Frame(self.root, width=500, height=60)
         self.frame4.pack_propagate(False)
-        self.frame4.pack(pady=20)
+        self.frame4.pack(pady=60)
         self.textbox_path = tk.Entry(self.frame4, width=40)
         self.textbox_path.pack(fill="both", expand=True)
 
@@ -65,9 +65,9 @@ class SerialApp:
         self.button_record = tk.Button(self.frame5, text="Record", command=self.toggle_recording)
         self.button_record.pack(fill="both", expand=True)
 
-        self.frame6 = tk.Frame(self.root, width=300, height=100)
+        self.frame6 = tk.Frame(self.root, width=300, height=20)
         self.frame6.pack_propagate(False)
-        self.frame6.pack(pady=20)
+        self.frame6.pack(pady=0)
         self.label_record_status = tk.Label(self.frame6, text="Not Recording")
         self.label_record_status.pack(fill="both", expand=True)
     def getPorts(self):#選択肢を取得する処理節
